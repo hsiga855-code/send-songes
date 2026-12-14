@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send the Song: Simple Ways to Share Music With Anyone</title>
+<meta name="description" content="Learn how to send a song online with Spotify, YouTube Music, Apple Music, SoundCloud and WhatsApp. Step-by-step guide, platform comparison, fixes for common problems and tips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --navy2:#123560; --teal:#00A89A; --mint:#E8F8F5; --coral:#FF6F4D; --gold:#FFC043;
+  --paper:#FAFDFC; --ink:#14233A; --muted:#546378; --line:#D5ECE8;
+  --head:'Outfit','Segoe UI',Arial,sans-serif; --body:'DM Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;width:100%}
+a{color:#007D72}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 28px}
+.prose{max-width:820px}
+.prose p{margin-bottom:20px;color:#26364D}
+
+/* Header (one line) */
+header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px;flex-wrap:nowrap;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:800;font-size:22px}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:26px}
+nav a{color:#B9CCE4;text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover{color:#fff}
+.cta{background:var(--coral);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 20px;border-radius:10px}
+.cta:hover{background:#ff8466}
+@media(max-width:960px){nav{display:none}}
+@media(max-width:420px){.logo span{font-size:19px}.cta{padding:9px 14px;font-size:14px}}
+
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 20%,#1b4f86 0,transparent 45%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:84px 0 92px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(36px,5.2vw,62px);line-height:1.07;letter-spacing:-.02em;margin-bottom:22px}
+.hero .lead{font-size:20px;color:#C9D9EC;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:10px;font-size:15px}
+.chips a:hover{background:rgba(255,255,255,.12)}
+.send{display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.bubble{background:#fff;color:var(--ink);border-radius:20px 20px 4px 20px;padding:14px 18px;font-size:16px;max-width:260px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.track{background:var(--mint);color:var(--ink);border-radius:20px;padding:18px;display:flex;gap:16px;align-items:center;width:min(100%,360px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.disc{flex:none;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--coral),var(--gold),var(--teal),var(--coral));display:grid;place-items:center;animation:spin 7s linear infinite}
+.disc::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--mint)}
+.track b{font-family:var(--head);font-size:19px;display:block;line-height:1.2}
+.track span{font-size:14px;color:var(--muted)}
+.bars{display:flex;gap:4px;align-items:flex-end;height:22px;margin-top:8px}
+.bars i{width:5px;border-radius:3px;background:var(--teal);animation:eq 1.2s ease-in-out infinite}
+.bars i:nth-child(1){height:10px}.bars i:nth-child(2){height:22px;animation-delay:-.4s}.bars i:nth-child(3){height:15px;animation-delay:-.8s}.bars i:nth-child(4){height:20px;animation-delay:-.2s}.bars i:nth-child(5){height:12px;animation-delay:-.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.disc,.bars i{animation:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.send{align-items:flex-start}.hero{padding:56px 0 64px}}
+
+/* Intro */
+.intro{background:#fff;padding:72px 0;border-bottom:1px solid var(--line)}
+.intro p:first-child{font-size:21px;color:var(--ink)}
+.intro a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Sections */
+.section{padding:76px 0}
+.section.alt{background:var(--mint)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.015em;margin-bottom:22px;color:var(--navy)}
+h3{font-family:var(--head);font-weight:700;font-size:23px;margin:0 0 10px;color:var(--navy)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:20px}}
+.pull{border-left:5px solid var(--coral);padding:6px 0 6px 22px;font-family:var(--head);font-size:25px;line-height:1.3;color:var(--navy);font-weight:500}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin-top:32px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;border-top:5px solid var(--c,var(--teal))}
+.card p{color:var(--muted);font-size:17px;margin-bottom:10px}
+.card:nth-child(5n+1){--c:var(--teal)}.card:nth-child(5n+2){--c:var(--coral)}.card:nth-child(5n+3){--c:var(--gold)}.card:nth-child(5n+4){--c:var(--navy2)}.card:nth-child(5n+5){--c:#17B890}
+.card.problem{border-top:0;border-left:5px solid var(--c)}
+
+/* Table */
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff;margin:28px 0 18px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--navy);color:#fff;text-align:left;padding:16px 22px;font-family:var(--head);font-weight:600}
+td{padding:15px 22px;border-top:1px solid var(--line)}
+td:first-child{font-weight:700;color:#007D72;width:170px}
+tbody tr:nth-child(even){background:var(--paper)}
+.note{background:var(--navy);color:#DCE8F6;border-radius:16px;padding:22px 28px;font-size:17px}
+
+/* Steps */
+.steps{list-style:none;counter-reset:s;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px 64px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;font-family:var(--head);font-weight:800;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;left:21px;top:50px;bottom:6px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps strong{display:block;font-family:var(--head);font-size:20px;color:var(--navy)}
+
+/* Conclusion + FAQ */
+.concl{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#D3E0F1;padding:76px 0}
+.concl h2{color:#fff}.concl p{margin-bottom:20px;max-width:820px}
+.faq{max-width:880px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 24px;font-family:var(--head);font-weight:600;font-size:19px;color:var(--navy);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--coral);line-height:1}
+details[open] summary::after{content:"\2212"}
+details[open]{border-color:var(--teal)}
+details p{padding:0 24px 22px;color:var(--muted)}
+
+/* Footer */
+footer{background:#071526;color:#9FB3CC;padding:56px 0 28px}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.foot p{max-width:420px;margin-top:12px;font-size:16px}
+.social{display:flex;gap:12px}
+.social a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff}
+.social a:hover{background:var(--coral)}
+.social svg{width:20px;height:20px;fill:currentColor}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.copy a{color:#9FB3CC;text-decoration:none;margin-left:18px}
+@media(max-width:600px){body{font-size:17px}.wrap{padding:0 20px}.section,.intro,.concl{padding:52px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Send the Song home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#00A89A"/><path d="M9 22V11l14-3v11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="22" r="3" fill="#FFC043"/><circle cx="22" cy="19" r="3" fill="#FF6F4D"/></svg><span>SendTheSong</span></a>
+    <nav aria-label="Main">
+      <a href="#meaning">Meaning</a>
+      <a href="#ways">Best Ways</a>
+      <a href="#steps">Step by Step</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <a class="cta" href="#steps">Send a Song</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Send the Song: Simple Ways to Share Music With Anyone</h1>
+      <p class="lead">Found a track that reminds you of someone? Here is how to get it to them in a few clicks, on any platform, in any country.</p>
+      <div class="chips">
+        <a href="#ways">Best ways to send</a>
+        <a href="#problems">Fix link problems</a>
+        <a href="#tips">Sharing tips</a>
+      </div>
+    </div>
+    <div class="send" aria-hidden="true">
+      <div class="bubble">This one made me think of you.</div>
+      <div class="track"><div class="disc"></div><div><b>Your song, delivered</b><span>One link, one message</span><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap prose">
+    <p>Music is a universal language that brings people together, creates unforgettable memories, and allows individuals to express emotions in unique ways. Whether you discover a beautiful melody, enjoy a new release, or remember an old favorite, sharing that experience with someone else can make it even more special. Today, sending music is easier than ever because digital platforms allow users to share their favorite tracks with just a few clicks.</p>
+    <p>The phrase <a href="https://sendthesong.id/" target="_blank" rel="noopener">Send the Song</a> represents the simple process of delivering or sharing music with another person through online platforms, messaging applications, or audio files. You might want to send a romantic track to your partner, recommend a popular song to a friend, share motivational music with a family member, or introduce someone to your favorite artist.</p>
+    <p>Modern technology has removed many traditional barriers to music sharing. You no longer need physical CDs or complicated transfer methods to introduce someone to a new track. Services such as Spotify, YouTube Music, Apple Music, and SoundCloud provide convenient sharing options.</p>
+    <p>In this guide, you will learn how to send songs online, which platforms are useful, how to solve common sharing problems, and how to make your music recommendations more meaningful.</p>
+  </div>
+</section>
+
+<section class="section" id="meaning">
+  <div class="wrap split">
+    <div>
+      <h2>What Does Send the Song Mean?</h2>
+      <p class="pull">Depending on your purpose, you can send a single song, an entire album, a customized playlist, or a personal recording.</p>
+    </div>
+    <div class="prose">
+      <p>Send the Song refers to sharing a particular musical track with another person using a digital communication method. This can involve sending a streaming link, sharing an audio recording, recommending a playlist, or delivering an original music file.</p>
+      <p>For example, imagine listening to a song that reminds you of a close friend. You can copy its link from your preferred music application and send it through WhatsApp or Instagram. Your friend can open the link and enjoy the same track.</p>
+      <p>The process is not limited to entertainment. Music can also communicate feelings, celebrate important occasions, and help artists introduce their work to new audiences.</p>
+      <p>Depending on your purpose, you can send a single song, an entire album, a customized playlist, or a personal recording.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="why">
+  <div class="wrap split">
+    <div><h2>Why Do People Want to Send Songs?</h2></div>
+    <div class="prose">
+      <p>People share music for many reasons, and emotional connection is one of the biggest factors. A song can remind someone of a memorable experience or express feelings that are difficult to explain through ordinary messages.</p>
+      <p>Friends often exchange songs to discover new music and discuss their favorite artists. Couples may share romantic tracks to celebrate their relationships, while family members can send meaningful music during birthdays, holidays, and other celebrations.</p>
+      <p>Music sharing is also an important part of online entertainment. Social media users frequently recommend songs through stories, posts, and private messages. Independent artists use similar methods to promote their releases and connect with listeners.</p>
+      <p>Another advantage is convenience. Digital music links can travel across countries without requiring physical delivery or expensive equipment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ways">
+  <div class="wrap">
+    <h2>Best Ways to Send the Song Online</h2>
+    <p class="prose">There are several ways to share music, and each method offers different features. Your choice depends on whether you want to share a streaming track, an audio file, or a complete playlist.</p>
+    <div class="grid">
+      <article class="card"><h3>1. Send Songs Through Spotify</h3><p>Spotify is a popular music streaming platform that allows users to discover and share songs, albums, and playlists. To send a track, search for the song, open its sharing menu, and select the option to copy its link.</p><p>You can paste that link into a message or share it directly through a supported application. The recipient can open the track through Spotify, depending on account access and regional availability.</p></article>
+      <article class="card"><h3>2. Share Songs Through YouTube Music</h3><p>YouTube Music provides another convenient way to share music online. Users can find official tracks, music videos, live performances, and playlists.</p><p>After selecting a song, use the sharing option to copy its URL. You can then send the link through email, WhatsApp, Facebook, or another communication platform.</p><p>This option is particularly useful when you want someone to watch the official music video along with listening to the song.</p></article>
+      <article class="card"><h3>3. Use WhatsApp to Send Music</h3><p>WhatsApp makes sharing music links simple and convenient. You can send a Spotify or YouTube link directly to an individual contact or group conversation.</p><p>If you have an original audio recording that you are authorized to share, you can also attach it when the file format and size are supported.</p><p>Adding a personal message before sending the track can make your recommendation more meaningful.</p></article>
+      <article class="card"><h3>4. Send Music Through Apple Music</h3><p>Apple Music offers sharing features that allow users to send individual songs, albums, and playlists. You can copy a music link and share it with someone through a supported application.</p><p>This platform is especially convenient for people who already use Apple devices and services.</p></article>
+      <article class="card"><h3>5. Share Independent Music Through SoundCloud</h3><p>SoundCloud is widely used by independent musicians, producers, and music enthusiasts. It provides an opportunity to discover emerging artists and share original recordings.</p><p>You can send a track link to friends, recommend new musicians, or introduce your own creative work to potential listeners.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="steps">
+  <div class="wrap split">
+    <div>
+      <h2>How to Send the Song Step by Step</h2>
+      <p class="prose">Sending a song does not require special technical knowledge. Most music platforms provide similar sharing features.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Find your song</strong>Start by opening your preferred music application and searching for the song you want to share. Make sure you select the correct track and artist, especially when multiple versions are available.</li>
+      <li><strong>Open the share feature</strong>Once you find the music, open its options menu and select the share feature. Depending on the platform, you may see options to copy the link or send the track directly through another application.</li>
+      <li><strong>Choose how to send it</strong>Next, choose your <a href="https://sender-sond.onrender.com" target="_blank" rel="noopener">preferred communication method</a>. You can open WhatsApp, Messenger, Instagram, or email and paste the copied link into your conversation.</li>
+      <li><strong>Add a short note</strong>Before sending the message, consider adding a short explanation. You might tell the recipient why you enjoy the song or what memory it reminds you of.</li>
+      <li><strong>Send and confirm</strong>Finally, send the message and make sure the recipient can access the link. If the track is unavailable on their platform, you can search for an alternative official source.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="platforms">
+  <div class="wrap">
+    <h2>Best Platforms for Sending and Sharing Music</h2>
+    <p class="prose">Choosing the right platform can improve your music-sharing experience. The following comparison highlights some commonly used services.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Platform</th><th>Main Features</th><th>Suitable For</th></tr></thead>
+        <tbody>
+          <tr><td>Spotify</td><td>Music streaming and playlists</td><td>Sharing favorite tracks</td></tr>
+          <tr><td>YouTube Music</td><td>Songs and music videos</td><td>Sharing video and audio links</td></tr>
+          <tr><td>Apple Music</td><td>Music streaming and libraries</td><td>Sharing albums and tracks</td></tr>
+          <tr><td>SoundCloud</td><td>Independent music and recordings</td><td>Discovering new artists</td></tr>
+          <tr><td>WhatsApp</td><td>Messages and file sharing</td><td>Sending music to contacts</td></tr>
+          <tr><td>Google Drive</td><td>Online file storage</td><td>Sharing permitted audio files</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Each platform has different account requirements and sharing permissions. Some tracks may also be unavailable in certain regions because of music licensing restrictions.</p>
+  </div>
+</section>
+
+<section class="section alt" id="occasions">
+  <div class="wrap split">
+    <div><h2>Creative Ways to Send Songs for Special Occasions</h2></div>
+    <div class="prose">
+      <p>A song can become more meaningful when it is selected for a particular occasion. Instead of sharing random music, think about the message you want the recipient to understand.</p>
+      <p>For romantic occasions, choose a love song that reflects your feelings or reminds you of a special moment. For birthdays, an energetic track or personalized playlist can make the celebration more enjoyable.</p>
+      <p>When sending music to friends, consider choosing tracks that remind you of shared experiences. A familiar melody can bring back happy memories and strengthen friendships.</p>
+      <p>Motivational songs are another excellent choice. If someone is working toward an important goal or experiencing a challenging period, sharing an uplifting track can provide encouragement.</p>
+      <p>You can also create themed playlists for weddings, graduation parties, road trips, holidays, and family gatherings. This allows you to share several related songs instead of sending individual links.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="problems">
+  <div class="wrap">
+    <h2>Common Problems When Sending Songs and Their Solutions</h2>
+    <p class="prose">Sometimes a music link does not work as expected. Understanding common problems can help you solve them without wasting time.</p>
+    <div class="grid">
+      <article class="card problem"><h3>Unavailable song link</h3><p>This may happen when a track has been removed, its URL has changed, or the platform has restricted access. Searching for the song again and copying a new link can solve the problem.</p></article>
+      <article class="card problem"><h3>Regional restrictions</h3><p>Music licensing agreements differ between countries, so a song available in one location may not be accessible elsewhere. In this situation, try sharing an official link from another supported service.</p></article>
+      <article class="card problem"><h3>Unsupported file format</h3><p>Audio files can also create problems when the recipient's device does not support their format. MP3 is widely compatible, making it a practical choice for authorized audio recordings.</p></article>
+      <article class="card problem"><h3>Files that are too large</h3><p>Large files may exceed messaging application limits. You can use a cloud storage service to upload the recording and share an accessible link instead.</p></article>
+    </div>
+    <p class="note" style="margin-top:28px">Always check the sharing permissions and use trusted platforms when transferring audio files.</p>
+  </div>
+</section>
+
+<section class="section alt" id="tips">
+  <div class="wrap">
+    <h2>Tips for a Better Music-Sharing Experience</h2>
+    <p class="prose">The quality of a music recommendation depends on more than the sharing platform. Selecting an appropriate track is equally important.</p>
+    <div class="grid">
+      <div class="card"><h3>Know their taste</h3><p>Consider the recipient's music preferences before choosing a song. Someone who enjoys instrumental music may not appreciate a heavy rock track, while another person may prefer energetic pop music.</p></div>
+      <div class="card"><h3>Listen first</h3><p>Listen to the entire song before sharing it. This helps you understand its lyrics and overall message, particularly when sending emotional or romantic music.</p></div>
+      <div class="card"><h3>Send fewer songs</h3><p>You should also avoid sending too many unrelated tracks at once. A carefully selected song can create a stronger impression than a collection of random recommendations.</p></div>
+      <div class="card"><h3>Add a personal message</h3><p>Explain why you chose the track or mention a memory associated with it. This small detail can make music sharing feel more genuine.</p></div>
+      <div class="card"><h3>Respect copyright</h3><p>Sharing official streaming links is generally a convenient way to recommend music without distributing unauthorized copies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="concl" id="conclusion">
+  <div class="wrap">
+    <h2>Conclusion</h2>
+    <p>Send the Song is a convenient way to share music, express emotions, and connect with people through digital technology. Whether you want to recommend a new track, send a romantic dedication, share a birthday playlist, or promote original music, modern platforms make the process simple and accessible.</p>
+    <p>Spotify, YouTube Music, Apple Music, and SoundCloud offer different options for discovering and sharing songs. Messaging applications such as WhatsApp and Instagram make it easy to deliver music directly to friends and family.</p>
+    <p>The best music-sharing experience starts with selecting the right track, using a reliable platform, and adding a thoughtful message when appropriate. A simple song can create a meaningful connection and turn an ordinary conversation into a memorable experience.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <div class="faq">
+      <details><summary>1. What does Send the Song mean?</summary><p>Send the Song means sharing a musical track with another person through a streaming link, messaging application, playlist, or authorized audio file.</p></details>
+      <details><summary>2. How can I send a song to someone?</summary><p>Open a music application, search for your preferred track, select the share option, and copy its link. You can then send it through WhatsApp, Instagram, Messenger, or email.</p></details>
+      <details><summary>3. Can I send a song without downloading it?</summary><p>Yes. You can share a streaming link from Spotify, YouTube Music, or Apple Music without downloading the audio file to your device.</p></details>
+      <details><summary>4. What is the easiest app for sending songs?</summary><p>Spotify and YouTube are convenient options for sharing music links. WhatsApp is also useful for delivering those links directly to friends and family.</p></details>
+      <details><summary>5. Can I send a song through WhatsApp?</summary><p>Yes. You can paste a music link into a WhatsApp conversation or attach an audio file if its format and size are supported and you have permission to share it.</p></details>
+      <details><summary>6. Why is the song I sent not opening?</summary><p>The link may be incorrect, the track may have been removed, or regional restrictions may prevent access. Try copying a fresh link or finding the track on another official platform.</p></details>
+      <details><summary>7. Can I send my own recorded music?</summary><p>Yes. You can share your original recordings through messaging applications or cloud storage services. Check the file format and sharing permissions before sending.</p></details>
+      <details><summary>8. Is it safe to send songs online?</summary><p>Sharing music through recognized streaming services is generally safe. Avoid suspicious links, unknown download websites, and unauthorized applications to protect your personal information and devices.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#00A89A"/><path d="M9 22V11l14-3v11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="22" r="3" fill="#FFC043"/><circle cx="22" cy="19" r="3" fill="#FF6F4D"/></svg><span>SendTheSong</span></a>
+        <p>Simple ways to share music with anyone, anywhere.</p>
+      </div>
+      <div class="social" aria-label="Social links">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.9c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.6H7.7v3.3h2.7V22z"/></svg></a>
+        <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.5 3A2 2 0 1 1 4.5 7 2 2 0 0 1 4.5 3zM3 9h3v12H3zm6 0h2.9v1.7c.5-.9 1.7-1.9 3.5-1.9 3.5 0 4.1 2.3 4.1 5.3V21h-3v-6.1c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z"/></svg></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>&copy; 2026 SendTheSong. All rights reserved.</span>
+      <span><a href="#meaning">Meaning</a><a href="#platforms">Platforms</a><a href="#faq">FAQs</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
+
